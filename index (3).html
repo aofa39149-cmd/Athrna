@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أثرنا | منصة مواءمة مشاريع التخرج</title>
+<style>
+*{box-sizing:border-box;font-family:Tahoma;scroll-behavior:smooth}
+body{margin:0;background:#f4f6ff;color:#141b34}
+nav{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 5%;position:sticky;top:0;z-index:99;box-shadow:0 2px 15px #0001}
+.logo{font-size:32px;font-weight:bold;color:#241b6b}.logo span{color:#7c3aed}
+.menu{display:flex;gap:5px}.menu>div{position:relative}
+.menu a{display:block;padding:12px 14px;color:#222;text-decoration:none;font-weight:bold}
+.menu a:hover{color:#0d6efd}
+.drop{display:none;position:absolute;top:100%;right:0;background:#fff;min-width:210px;border-radius:14px;box-shadow:0 15px 35px #0003;padding:8px}
+.menu>div:hover .drop{display:block}
+.drop a{border-radius:9px;font-weight:normal}.drop a:hover{background:#eff6ff}
+.btn{background:linear-gradient(135deg,#0d6efd,#7c3aed);color:#fff;border:0;padding:12px 22px;border-radius:10px;font-weight:bold;cursor:pointer}
+.login{background:#fff;border:1px solid #ccc;padding:11px 20px;border-radius:10px;cursor:pointer}
+.hero{background:radial-gradient(circle at 20% 20%,#38bdf8,transparent 35%),linear-gradient(135deg,#071a8f,#2563eb 45%,#9333ea);color:#fff;padding:55px 5% 110px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px}
+.hero h1{font-size:52px;line-height:1.25;margin:10px 0}.hero p{font-size:18px;line-height:1.9}
+.chip{display:inline-block;background:#ffffff2b;border:1px solid #ffffff55;padding:12px 20px;border-radius:14px;margin:8px}
+.float{background:#fff;color:#172033;border-radius:18px;padding:20px;margin:15px;box-shadow:0 15px 35px #0004;transform:rotate(-2deg)}
+.bar{height:9px;background:#e5e7eb;border-radius:20px;overflow:hidden;margin-top:10px}.fill{height:100%;background:#22c55e}
+.wrap{max-width:1150px;margin:auto;padding:0 18px 40px}
+.panel,.section{background:#fff;border-radius:22px;padding:26px;box-shadow:0 10px 30px #0001;margin-top:30px}
+.panel{margin-top:-75px;position:relative;box-shadow:0 15px 40px #0002}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+select,input{width:100%;padding:15px;border:1px solid #dbe2f0;border-radius:13px;background:#fff}
+.teamInput{border:2px solid #7c3aed !important;font-weight:bold;font-size:17px;margin:14px 0}
+.skills{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.skills label{border:1px solid #cbd5e1;padding:12px 20px;border-radius:12px;cursor:pointer;background:#f8fafc}
+.skills label:has(input:checked){border-color:#0d6efd;background:#eff6ff;color:#0d6efd;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 25px #0001}
+.cover{height:140px;color:#fff;padding:18px;font-size:42px;background:linear-gradient(135deg,#0f172a,#2563eb,#9333ea)}
+.cover span{float:left;background:#7c3aed;font-size:13px;padding:7px 13px;border-radius:20px}
+.body{padding:20px}.tag{background:#f1f5f9;padding:6px 12px;border-radius:8px;margin:3px;display:inline-block;font-size:13px}
+.field{background:#dcfce7;color:#15803d;font-weight:bold}
+.score{display:flex;justify-content:space-between;align-items:center;color:#16a34a;font-weight:bold;margin-top:15px}
+.circle{width:55px;height:55px;border:5px solid #22c55e;border-radius:50%;display:grid;place-items:center}
+.track{text-align:center;padding:28px;cursor:pointer}.track div{font-size:48px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;text-align:center}
+.stats div{background:#eff6ff;border-radius:18px;padding:25px}.stats b{font-size:36px;color:#0d6efd}
+footer{background:#071a4d;color:#fff;padding:35px 5%;margin-top:40px;line-height:2}
+.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+footer a{color:#dbeafe;text-decoration:none;display:block}
+.copy{text-align:center;border-top:1px solid #ffffff33;margin-top:20px;padding-top:15px}
+@media(max-width:850px){.hero,.row{grid-template-columns:1fr}.menu{display:none}.hero h1{font-size:38px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">أثرنا <span>✦</span></div>
+  <div class="menu">
+    <div><a href="#home">الرئيسية</a></div>
+    <div><a href="#projects">اكتشف المشاريع ▾</a>
+      <div class="drop">
+        <a href="#projects" onclick="filterField('')">كل مشاريع التخرج</a>
+        <a href="#projects" onclick="filterField('تعليم')">🎓 تعليم</a>
+        <a href="#projects" onclick="filterField('صحة')">🏥 صحة</a>
+        <a href="#projects" onclick="filterField('زراعة')">🌱 زراعة</a>
+        <a href="#projects" onclick="filterField('كهرباء')">⚡ كهرباء</a>
+        <a href="#projects" onclick="filterField('صناعة')">🏭 صناعة</a>
+        <a href="#projects" onclick="filterField('تجارة')">🛒 تجارة</a>
+      </div>
+    </div>
+    <div><a href="#tracks">المسارات ▾</a>
+      <div class="drop">
+        <a href="#tracks">مسار الذكاء الاصطناعي</a><a href="#tracks">مسار تطوير الويب</a>
+        <a href="#tracks">مسار تطبيقات الموبايل</a><a href="#tracks">مسار قواعد البيانات</a>
+      </div>
+    </div>
+    <div><a href="#stats">الإحصائيات</a></div>
+    <div><a href="#about">من نحن ▾</a>
+      <div class="drop"><a href="#about">عن منصة أثرنا</a><a href="#about">الجامعات المشاركة</a></div>
+    </div>
+  </div>
+  <div><button class="btn">إنشاء حساب</button> <button class="login">تسجيل الدخول</button></div>
+</nav>
+
+<header class="hero" id="home">
+  <div>
+    <h1>منصة رقمية ذكية<br>لمواءمة مشاريع التخرج</h1>
+    <p>نربط مهاراتك واهتماماتك بأفضل مشاريع التخرج المتاحة في التعليم والصحة والزراعة والكهرباء والصناعة، لنقترح لك المشروع الأنسب بذكاء ودقة.</p>
+    <span class="chip">🎓 +1,240 مشروع تخرج</span>
+    <span class="chip">🏛️ +85 جامعة ومعهد مشارك</span>
+    <p style="margin-top:18px">👥 التيم: <b id="teamHero">—</b></p>
+  </div>
+  <div>
+    <div class="float">🎓 <b>مشروع تخرج</b><br>ذكاء اصطناعي<div class="bar"><div class="fill" style="width:80%"></div></div></div>
+    <div class="float">✅ <b>تمت المواءمة بنجاح</b><br>نسبة التوافق 94%<div class="bar"><div class="fill" style="width:94%"></div></div></div>
+    <div class="float" style="font-size:28px">&lt;/&gt; 🐍 <b>AI</b></div>
+  </div>
+</header>
+
+<main class="wrap">
+<section class="panel">
+  <h2>✨ اكتشف مشروع التخرج المناسب لك</h2>
+  <p>اختر مهاراتك وسنقترح لك أفضل مشاريع التخرج المتوافقة معكم</p>
+  <input id="teamName" class="teamInput" placeholder="اسم التيم" oninput="saveTeam()">
+  <p>👥 التيم: <b id="teamShow" style="color:#7c3aed">—</b></p>
+  <div class="row">
+    <select id="uni" onchange="suggest(false)">
+      <option value="">الجامعة / المعهد: الكل</option>
+      <option>معهد الدلتا</option><option>جامعة المنصورة</option><option>جامعة الزقازيق</option>
+      <option>جامعة القاهرة</option><option>جامعة عين شمس</option><option>جامعة حلوان</option>
+      <option>جامعة طنطا</option><option>جامعة الإسكندرية</option><option>جامعة أسيوط</option>
+      <option>جامعة بنها</option><option>جامعة كفر الشيخ</option><option>جامعة دمياط</option>
+    </select>
+    <select id="field" onchange="suggest(false)">
+      <option value="">المجال: الكل</option><option>تعليم</option><option>صحة</option>
+      <option>زراعة</option><option>كهرباء</option><option>صناعة</option><option>تجارة</option>
+    </select>
+    <select id="type" onchange="suggest(false)">
+      <option value="">نوع المشروع: الكل</option><option>منصة ويب</option><option>تطبيق موبايل</option><option>ذكاء اصطناعي</option>
+    </select>
+    <select id="spec" onchange="suggest(false)">
+      <option value="">التخصص: الكل</option><option>علوم الحاسب</option><option>نظم المعلومات</option><option>هندسة البرمجيات</option>
+    </select>
+  </div>
+  <h3>🛠️ مهارات التيم</h3>
+  <div class="skills" id="skills"></div>
+  <button class="btn" onclick="suggest(true)">✨ اقترح المشاريع المناسبة لنا</button>
+  <p id="msg"></p>
+</section>
+
+<h2 id="projects" style="margin-top:40px">مشاريع تخرج مقترحة لك</h2>
+<p>بناءً على مهارات التيم وتوافقه الأكاديمي</p>
+<section class="grid" id="result"></section>
+
+<section class="section" id="tracks">
+  <h2>🧭 المسارات</h2>
+  <div class="grid">
+    <div class="card track" onclick="filterField('تعليم')"><div>🤖</div><h3>الذكاء الاصطناعي</h3><p>Python و AI وتعلم آلي</p></div>
+    <div class="card track" onclick="filterField('تجارة')"><div>💻</div><h3>تطوير الويب</h3><p>Web و JavaScript وقواعد بيانات</p></div>
+    <div class="card track" onclick="filterField('صحة')"><div>📱</div><h3>تطبيقات الموبايل</h3><p>تطبيقات أندرويد وخدمات الطلاب</p></div>
+    <div class="card track" onclick="filterField('صناعة')"><div>🗄️</div><h3>قواعد البيانات</h3><p>تحليل بيانات ولوحات تحكم</p></div>
+  </div>
+</section>
+
+<section class="section" id="stats">
+  <h2>📊 الإحصائيات</h2>
+  <div class="stats">
+    <div><b>+85</b><p>جامعة ومعهد مشارك</p></div>
+    <div><b>+1,240</b><p>مشروع تخرج</p></div>
+    <div><b>+12,500</b><p>طالب مستفيد</p></div>
+    <div><b>94%</b><p>دقة المواءمة</p></div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <h2>ℹ️ من نحن</h2>
+  <p style="line-height:2">أثرنا منصة رقمية ذكية لمواءمة مشاريع التخرج، تساعد التيم يختار مشروع تخرج مناسب لمهاراته ومجاله وجامعته، وتمنع تكرار المشاريع بين الفرق.</p>
+  <p><b>الجامعات والمعاهد المشاركة:</b> معهد الدلتا، جامعة المنصورة، جامعة الزقازيق، جامعة القاهرة، جامعة عين شمس، جامعة حلوان، جامعة طنطا، جامعة الإسكندرية.</p>
+</section>
+</main>
+
+<footer>
+  <div class="foot">
+    <div><h3>أثرنا ✦</h3><p>منصة مواءمة مشاريع التخرج<br>التيم: <b id="teamFoot">—</b></p></div>
+    <div><h3>القوائم</h3><a href="#home">الرئيسية</a><a href="#projects">اكتشف المشاريع</a><a href="#tracks">المسارات</a><a href="#stats">الإحصائيات</a></div>
+    <div><h3>المجالات</h3><a href="#projects">تعليم</a><a href="#projects">صحة</a><a href="#projects">زراعة</a><a href="#projects">كهرباء وصناعة</a></div>
+  </div>
+  <div class="copy">© أثرنا - جميع الحقوق محفوظة</div>
+</footer>
+
+<script>
+const allSkills=["Web","JavaScript","Python","AI","Mobile","Database","UI/UX","Cloud"];
+let projects=[
+{name:"منصة أثرنا لمواءمة مشاريع التخرج",field:"تعليم",type:"منصة ويب",spec:"علوم الحاسب",icon:"🎓",skills:["Web","JavaScript","Database"],desc:"مشروع تخرج يقترح الفكرة الأنسب لكل فريق حسب مهاراته ويمنع تكرار المشاريع.",uni:"معهد الدلتا"},
+{name:"نظام ذكي لكشف تشابه مشاريع التخرج",field:"تعليم",type:"ذكاء اصطناعي",spec:"علوم الحاسب",icon:"🤖",skills:["Python","AI","Database"],desc:"مشروع تخرج يقارن الفكرة الجديدة بمشاريع السنين السابقة.",uni:"جامعة المنصورة"},
+{name:"مساعد ذكي للمذاكرة وتلخيص المحاضرات",field:"تعليم",type:"ذكاء اصطناعي",spec:"هندسة البرمجيات",icon:"📚",skills:["Python","AI","Web"],desc:"مشروع تخرج يلخص المحاضرات ويولد أسئلة للطالب.",uni:"جامعة المنصورة"},
+{name:"تطبيق متابعة مرضى السكر",field:"صحة",type:"تطبيق موبايل",spec:"نظم المعلومات",icon:"🏥",skills:["Mobile","Database","UI/UX"],desc:"مشروع تخرج لتسجيل القياسات والتنبيه بمواعيد الدواء.",uni:"جامعة الزقازيق"},
+{name:"نظام حجز عيادات ذكي",field:"صحة",type:"منصة ويب",spec:"نظم المعلومات",icon:"🩺",skills:["Web","JavaScript","Database"],desc:"مشروع تخرج لحجز المواعيد وتقليل وقت الانتظار.",uni:"جامعة القاهرة"},
+{name:"تشخيص أمراض النبات بالصور",field:"زراعة",type:"ذكاء اصطناعي",spec:"علوم الحاسب",icon:"🌱",skills:["Python","AI","Mobile"],desc:"مشروع تخرج لتصوير ورقة النبات ومعرفة المرض وعلاجه.",uni:"جامعة كفر الشيخ"},
+{name:"نظام ري ذكي للمزارع",field:"زراعة",type:"تطبيق موبايل",spec:"نظم المعلومات",icon:"💧",skills:["Python","Database","Mobile"],desc:"مشروع تخرج لحساب احتياج النبات للمياه وتنبيه المزارع.",uni:"جامعة طنطا"},
+{name:"نظام إدارة وترشيد استهلاك الكهرباء",field:"كهرباء",type:"منصة ويب",spec:"هندسة البرمجيات",icon:"⚡",skills:["Web","Database","Cloud"],desc:"مشروع تخرج لمتابعة استهلاك الكهرباء وتقليل الفاقد.",uni:"جامعة حلوان"},
+{name:"كشف أعطال الشبكات الكهربائية",field:"كهرباء",type:"ذكاء اصطناعي",spec:"علوم الحاسب",icon:"🔌",skills:["Python","AI","Database"],desc:"مشروع تخرج للتنبؤ بالأعطال قبل حدوثها.",uni:"جامعة عين شمس"},
+{name:"نظام إدارة خطوط الإنتاج بالمصانع",field:"صناعة",type:"منصة ويب",spec:"نظم المعلومات",icon:"🏭",skills:["Web","JavaScript","Database"],desc:"مشروع تخرج لمتابعة الإنتاج والمخزون والصيانة.",uni:"جامعة الإسكندرية"},
+{name:"فحص جودة المنتجات بالكاميرا",field:"صناعة",type:"ذكاء اصطناعي",spec:"علوم الحاسب",icon:"🔍",skills:["Python","AI"],desc:"مشروع تخرج لاكتشاف عيوب المنتجات على خط الإنتاج.",uni:"جامعة بنها"},
+{name:"متجر إلكتروني للمحلات الصغيرة",field:"تجارة",type:"منصة ويب",spec:"هندسة البرمجيات",icon:"🛒",skills:["Web","JavaScript","Database"],desc:"مشروع تخرج لبيع المنتجات أونلاين وإدارة الطلبات.",uni:"معهد الدلتا"},
+{name:"تطبيق توصيل طلبات محلي",field:"تجارة",type:"تطبيق موبايل",spec:"نظم المعلومات",icon:"🚚",skills:["Mobile","Database","UI/UX"],desc:"مشروع تخرج لطلب وتوصيل المنتجات داخل المدينة.",uni:"جامعة دمياط"},
+{name:"نظام تحليل بيانات المستشفيات",field:"صحة",type:"ذكاء اصطناعي",spec:"علوم الحاسب",icon:"📊",skills:["Python","AI","Database"],desc:"مشروع تخرج لتحليل بيانات المرضى والتنبؤ بالحالات.",uni:"جامعة أسيوط"}
+];
+document.getElementById("skills").innerHTML=allSkills.map(s=>`<label><input type="checkbox" value="${s}" onchange="suggest(false)"> ${s}</label>`).join("");
+
+function getTeam(){return document.getElementById("teamName").value.trim()||"التيم بتاعك";}
+function saveTeam(){
+  let t=document.getElementById("teamName").value;
+  localStorage.setItem("atharna_team",t);
+  teamShow.textContent=t||"—"; teamHero.textContent=t||"—"; teamFoot.textContent=t||"—";
+}
+let saved=localStorage.getItem("atharna_team");
+if(saved){document.getElementById("teamName").value=saved;saveTeam();}
+
+function show(list){
+ document.getElementById("result").innerHTML=list.map(p=>`
+ <article class="card"><div class="cover">${p.icon}<span>${p.type}</span></div>
+ <div class="body"><h3>${p.name}</h3><p>${p.desc}</p>
+ <span class="tag field">${p.field}</span><span class="tag">${p.spec}</span>
+ ${p.skills.map(s=>`<span class="tag">${s}</span>`).join("")}
+ <div class="score"><span>نسبة التوافق</span><span class="circle">${p.score}%</span></div>
+ <div class="bar"><div class="fill" style="width:${p.score}%"></div></div>
+ <p>🏛️ ${p.uni} <a href="#projects" style="float:left">عرض التفاصيل ←</a></p>
+ </div></article>`).join("");
+}
+function suggest(showMsg){
+ const mine=[...document.querySelectorAll("#skills input:checked")].map(x=>x.value);
+ const uni=document.getElementById("uni").value;
+ const field=document.getElementById("field").value;
+ const type=document.getElementById("type").value;
+ const spec=document.getElementById("spec").value;
+ let ranked=projects.map(p=>{
+   let score=0;
+   score += mine.length ? (p.skills.filter(s=>mine.includes(s)).length/p.skills.length)*50 : 25;
+   score += field ? (p.field===field?25:0) : 12;
+   score += uni ? (p.uni===uni?10:0) : 5;
+   score += type ? (p.type===type?8:0) : 4;
+   score += spec ? (p.spec===spec?7:0) : 4;
+   return {...p,score:Math.round(score)};
+ }).sort((a,b)=>b.score-a.score);
+ let finalList=field?[...ranked.filter(p=>p.field===field),...ranked.filter(p=>p.field!==field)]:ranked;
+ show(finalList);
+ if(showMsg){
+   document.getElementById("msg").innerHTML=!mine.length
+   ? "<b style='color:red'>اختار مهارة واحدة على الأقل عشان نحسب التوافق صح</b>"
+   : `👥 <b>${getTeam()}</b> | أفضل مشروع تخرج ليكم: <b>${finalList[0].name}</b> (${finalList[0].field}) من <b>${finalList[0].uni}</b> بنسبة <b>${finalList[0].score}%</b>`;
+ }
+}
+function filterField(f){document.getElementById("field").value=f;suggest(false);}
+suggest(false);
+</script>
+</body>
+</html>
